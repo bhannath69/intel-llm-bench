@@ -1,0 +1,176 @@
+diff --git a/python/sglang/kernels/ops/elementwise/qwen4_gate.py b/python/sglang/kernels/ops/elementwise/qwen4_gate.py
+index 362a121..0515f4e 100644
+--- a/python/sglang/kernels/ops/elementwise/qwen4_gate.py
++++ b/python/sglang/kernels/ops/elementwise/qwen4_gate.py
+@@ -1,5 +1,7 @@
+ from __future__ import annotations
+ 
++import os
++
+ import torch
+ import triton
+ import triton.language as tl
+@@ -10,6 +12,12 @@ _QWEN4_HC_COUNT = 4
+ _QWEN4_HIDDEN_SIZE = 2560
+ 
+ 
++def _on_gpu(t: torch.Tensor) -> bool:
++    return t.is_cuda or (
++        t.device.type == "xpu" and os.environ.get("SGLANG_Q4XPU_GATE", "0") == "1"
++    )
++
++
+ @triton.jit
+ def _qwen4_gate_value_kernel(
+     gate_ptr,
+@@ -45,12 +53,12 @@ def can_fuse_qwen4_gate_value(gate: torch.Tensor, value: torch.Tensor) -> bool:
+     """Return whether inputs match Qwen4's fixed BF16 gate/value contract."""
+ 
+     return (
+-        gate.is_cuda
++        _on_gpu(gate)
+         and gate.dtype == torch.bfloat16
+         and gate.dim() == 3
+         and gate.shape[1:] == (_QWEN4_HC_COUNT, 1)
+         and gate.is_contiguous()
+-        and value.is_cuda
++        and _on_gpu(value)
+         and value.dtype == gate.dtype
+         and value.shape == (gate.shape[0], _QWEN4_HIDDEN_SIZE)
+         and value.is_contiguous()
+@@ -113,7 +121,7 @@ def _qwen4_gate_reduce_kernel(
+ 
+ def can_fuse_qwen4_gate_reduce(key, query, value):
+     return (
+-        key.is_cuda
++        _on_gpu(key)
+         and key.dtype == torch.bfloat16
+         and key.ndim == 3
+         and key.shape[1:] == (_QWEN4_HC_COUNT, _QWEN4_HIDDEN_SIZE)
+diff --git a/python/sglang/kernels/ops/embeddings/qwen4_ngram.py b/python/sglang/kernels/ops/embeddings/qwen4_ngram.py
+index 58392dd..8c012e6 100644
+--- a/python/sglang/kernels/ops/embeddings/qwen4_ngram.py
++++ b/python/sglang/kernels/ops/embeddings/qwen4_ngram.py
+@@ -1,5 +1,7 @@
+ from __future__ import annotations
+ 
++import os
++
+ import torch
+ import triton
+ import triton.language as tl
+@@ -9,6 +11,12 @@ _QWEN4_HEADS_PER_NGRAM = 8
+ _QWEN4_NGRAM_HEADS = 16
+ 
+ 
++def _on_gpu(t: torch.Tensor) -> bool:
++    return t.is_cuda or (
++        t.device.type == "xpu" and os.environ.get("SGLANG_Q4XPU_NGRAM", "0") == "1"
++    )
++
++
+ @triton.jit
+ def _qwen4_ngram_hash_kernel(
+     contexts_ptr,
+@@ -61,18 +69,18 @@ def can_fuse_qwen4_ngram_hash(
+     """Return whether inputs match the fixed Qwen4 PLE hash contract."""
+ 
+     return (
+-        contexts.is_cuda
++        _on_gpu(contexts)
+         and contexts.dtype == torch.long
+         and contexts.dim() == 2
+         and contexts.shape[1] == _QWEN4_NGRAM_SIZE
+         and contexts.is_contiguous()
+-        and multipliers.is_cuda
++        and _on_gpu(multipliers)
+         and multipliers.dtype == torch.long
+         and multipliers.numel() == _QWEN4_NGRAM_SIZE
+-        and vocab_sizes.is_cuda
++        and _on_gpu(vocab_sizes)
+         and vocab_sizes.dtype == torch.long
+         and vocab_sizes.numel() == _QWEN4_NGRAM_HEADS
+-        and offsets.is_cuda
++        and _on_gpu(offsets)
+         and offsets.dtype == torch.long
+         and offsets.numel() == _QWEN4_NGRAM_HEADS
+     )
+diff --git a/python/sglang/kernels/ops/mamba/qwen4_short_conv.py b/python/sglang/kernels/ops/mamba/qwen4_short_conv.py
+index 6cec480..52535dc 100644
+--- a/python/sglang/kernels/ops/mamba/qwen4_short_conv.py
++++ b/python/sglang/kernels/ops/mamba/qwen4_short_conv.py
+@@ -1,5 +1,7 @@
+ from __future__ import annotations
+ 
++import os
++
+ import torch
+ import triton
+ import triton.language as tl
+@@ -9,6 +11,12 @@ from sglang.kernels.numerics import round_bf16_to_fp32
+ _QWEN4_MAX_SHORT_CONV_STATE_LEN = 16
+ 
+ 
++def _on_gpu(t: torch.Tensor) -> bool:
++    return t.is_cuda or (
++        t.device.type == "xpu" and os.environ.get("SGLANG_Q4XPU_SHORTCONV", "0") == "1"
++    )
++
++
+ @triton.jit
+ def _qwen4_short_conv_state_kernel(
+     state_ptr,
+@@ -66,16 +74,16 @@ def can_fuse_qwen4_short_conv_state(
+     """Return whether decode state movement can use the exact fused kernel."""
+ 
+     return (
+-        state.is_cuda
++        _on_gpu(state)
+         and state.dtype in (torch.bfloat16, torch.float16)
+         and state.dim() == 3
+         and state.is_contiguous()
+         and 0 < state.shape[2] <= _QWEN4_MAX_SHORT_CONV_STATE_LEN
+-        and state_indices.is_cuda
++        and _on_gpu(state_indices)
+         and state_indices.dtype == torch.long
+         and state_indices.dim() == 1
+         and state_indices.is_contiguous()
+-        and x.is_cuda
++        and _on_gpu(x)
+         and x.dtype == state.dtype
+         and x.dim() == 2
+         and x.is_contiguous()
+@@ -256,7 +264,7 @@ def can_fuse_qwen4_varlen_conv(
+ 
+     requests = state_indices.shape[0] if state_indices.ndim == 1 else -1
+     return (
+-        x.is_cuda
++        _on_gpu(x)
+         and x.dtype == torch.bfloat16
+         and x.ndim == 2
+         and x.is_contiguous()
+@@ -501,7 +509,7 @@ def can_fuse_qwen4_verify_conv(
+     x, residual, weight, state, state_indices, valid, width, dilation, intermediate
+ ):
+     return (
+-        x.is_cuda
++        _on_gpu(x)
+         and x.dtype == torch.bfloat16
+         and x.ndim == 2
+         and x.is_contiguous()
+diff --git a/python/sglang/srt/models/qwen4_exp.py b/python/sglang/srt/models/qwen4_exp.py
+index 120b9b5..b52f254 100644
+--- a/python/sglang/srt/models/qwen4_exp.py
++++ b/python/sglang/srt/models/qwen4_exp.py
+@@ -2273,7 +2273,10 @@ class Qwen4ExpAttentionDecoderLayer(
+             gate = None
+         attn_output = self.attn(q, k, v, forward_batch, **attention_kwargs)
+         if gate is not None:
+-            if attn_output.is_cuda:
++            if attn_output.is_cuda or (
++                attn_output.device.type == "xpu"
++                and os.environ.get("SGLANG_Q4XPU_SIGMUL", "0") == "1"
++            ):
+                 # The strided 3D gate view feeds the kernel directly, so the
+                 # gate reshape copy disappears along with the sigmoid + mul.
+                 attn_output = fused_sigmoid_mul(attn_output, gate, inplace=True)

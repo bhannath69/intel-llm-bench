@@ -21,3 +21,15 @@ intelinside.ai rig: [/rigs/18](https://www.intelinside.ai/rigs/18)
 - Cards are passed into containers by PCI path, so a configuration always uses the same physical slots.
 - No power caps were applied to the cards for the runs published so far, and no power or thermal logging
   was running unless a run says so.
+
+## Changes since 2026-11-20 (state on 2026-12-08, for the runs dated 2026-12-08)
+
+| Part | 2026-11-20 | 2026-12-08 |
+|---|---|---|
+| Kernel | 7.0.0-43-generic | 7.0.0-44-generic (`intel_iommu=off` unchanged) |
+| Docker | 29.9.3 | 29.10.1 |
+| GPU firmware | 31.1058 on all four cards | three cards 31.1058, **one card 31.1062** (fwupd, `igsc` plugin). fwupd does not report which PCI address. The per-address MEI firmware read (`/sys/class/mei/mei*/fw_ver`) differs on exactly one card, `64:00.0` (build 1589 vs 1519/1582 on the other three), so `64:00.0` is very likely the 31.1062 card |
+
+Board, BIOS (0603), CPU, memory, OS release and PCIe links are unchanged. On 2026-12-08 the four-card SGLang result
+uses all cards, including the 31.1062 one. The one-card Bonsai (`a6:00.0`) and Ollama (`0d:00.0`) results ran on cards
+whose MEI firmware read matches the other unchanged cards.

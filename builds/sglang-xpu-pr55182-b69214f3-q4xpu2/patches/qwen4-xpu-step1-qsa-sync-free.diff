@@ -1,0 +1,131 @@
+diff --git a/python/sglang/srt/layers/attention/qsa/kernel.py b/python/sglang/srt/layers/attention/qsa/kernel.py
+index 82c63d4..662436d 100644
+--- a/python/sglang/srt/layers/attention/qsa/kernel.py
++++ b/python/sglang/srt/layers/attention/qsa/kernel.py
+@@ -13,6 +13,12 @@ from sglang.srt.utils import is_hip, is_npu
+ 
+ _is_npu = is_npu()
+ 
++# Rows per chunk in the vectorised sparse-attention reference. Chunking keeps
++# the captured graph free of per-row Python control flow and host reads.
++# Prefill transient per chunk ~= rows * heads * slots * head_dim * 4 B (fp32 mul+sum);
++# 8 rows keeps it ~100 MiB for Qwen4 at TP4 (32 rows hit device ENOMEM at mem 0.89).
++_QSA_REF_ROW_CHUNK = 8
++
+ 
+ def average_pool_qsa_keys(key_groups: torch.Tensor) -> torch.Tensor:
+     """FP32-average complete key groups shaped ``[groups, ratio, kv_heads, dim]``."""
+@@ -25,6 +31,35 @@ def average_pool_qsa_keys(key_groups: torch.Tensor) -> torch.Tensor:
+     return key_groups.float().mean(dim=1).to(key_groups.dtype)
+ 
+ 
++def _qsa_topk_torch(
++    logits: torch.Tensor,
++    starts: torch.Tensor,
++    lengths: torch.Tensor,
++    topk: int,
++) -> torch.Tensor:
++    """Vectorised Torch top-k over per-row valid intervals (graph-capture safe)."""
++
++    rows, width_total = logits.shape
++    k_eff = min(topk, width_total)
++    if rows == 0 or k_eff == 0:
++        return torch.full(
++            (rows, topk), -1, dtype=torch.int32, device=logits.device
++        )
++    pos = torch.arange(width_total, device=logits.device)
++    ends = starts + lengths
++    in_row = (pos[None, :] >= starts[:, None]) & (pos[None, :] < ends[:, None])
++    # Assumes finite scores inside each valid interval (same assumption the NPU branch documents); a -inf/NaN valid score may tie with masked positions.
++    masked = logits.masked_fill(~in_row, float("-inf"))
++    idx = torch.topk(masked, k_eff, dim=1).indices
++    width = torch.clamp(torch.minimum(lengths, width_total - starts), min=0, max=topk)
++    keep = torch.arange(k_eff, device=logits.device)[None, :] < width[:, None]
++    out = torch.where(keep, idx - starts[:, None].to(idx.dtype), -1).to(torch.int32)
++    if k_eff < topk:
++        pad = torch.full((rows, topk - k_eff), -1, dtype=out.dtype, device=out.device)
++        out = torch.cat([out, pad], dim=1)
++    return out
++
++
+ def qsa_fast_topk(
+     logits: torch.Tensor,
+     row_starts: torch.Tensor,
+@@ -80,21 +115,7 @@ def qsa_fast_topk(
+         )
+ 
+     # CPU/reference path mirrors the CUDA operator's fixed-width, relative output.
+-    output = torch.full(
+-        (logits.shape[0], topk),
+-        -1,
+-        dtype=torch.int32,
+-        device=logits.device,
+-    )
+-    for row in range(logits.shape[0]):
+-        start = int(starts[row])
+-        length = int(lengths[row])
+-        width = min(length, topk)
+-        if width:
+-            output[row, :width] = torch.topk(
+-                logits[row, start : start + length], width
+-            ).indices.to(torch.int32)
+-    return output
++    return _qsa_topk_torch(logits, starts, lengths, topk)
+ 
+ 
+ def torch_expand_qsa_block_indices(
+@@ -414,23 +435,41 @@ def qsa_sparse_attention_reference(
+ ) -> torch.Tensor:
+     """Device-agnostic sparse GQA reference."""
+ 
++    rows = q.shape[0]
++    if rows == 0:
++        return torch.empty_like(q)
++
+     scale = softmax_scale or q.shape[-1] ** -0.5
+-    outputs = []
+     repeats = q.shape[1] // k_cache.shape[1]
+-    for row in range(q.shape[0]):
+-        valid = token_slots[row] >= 0
+-        slots = token_slots[row, valid].long()
+-        if slots.numel() == 0:
+-            outputs.append(torch.zeros_like(q[row]))
+-            continue
+-        keys = k_cache.index_select(0, slots).repeat_interleave(repeats, dim=1)
+-        values = v_cache.index_select(0, slots).repeat_interleave(repeats, dim=1)
+-        scores = torch.einsum("hd,khd->hk", q[row].float(), keys.float()) * scale
++    output = torch.empty_like(q)
++    for r0 in range(0, rows, _QSA_REF_ROW_CHUNK):
++        r1 = min(r0 + _QSA_REF_ROW_CHUNK, rows)
++        chunk_rows = r1 - r0
++        chunk_q = q[r0:r1]
++        slots = token_slots[r0:r1]
++        valid = slots >= 0
++        safe = slots.clamp(min=0).long()
++        keys = k_cache[safe].float()
++        values = v_cache[safe].float()
++        # [rows, kv_heads, repeats, dim]: query head h uses kv head h // repeats.
++        qc = chunk_q.float().view(chunk_rows, k_cache.shape[1], repeats, q.shape[2])
++        scores = torch.einsum("cgrd,csgd->cgrs", qc, keys) * scale
++        scores = scores.masked_fill(~valid[:, None, None, :], float("-inf"))
+         probabilities = torch.softmax(scores, dim=-1)
+-        outputs.append(
+-            torch.einsum("hk,khd->hd", probabilities, values.float()).to(q.dtype)
++        # Rows without a valid slot softmax to NaN; zero them out explicitly.
++        any_valid = valid.any(dim=1)
++        probabilities = torch.where(
++            any_valid[:, None, None, None],
++            probabilities,
++            torch.zeros_like(probabilities),
+         )
+-    return torch.stack(outputs)
++        # Explicit mul+sum, not einsum/matmul: on XPU the S-reduction matmul
++        # (tiny M, S ~2K) is not run-to-run deterministic; this is.
++        out = (
++            probabilities.unsqueeze(-1) * values.permute(0, 2, 1, 3).unsqueeze(2)
++        ).sum(-2)
++        output[r0:r1] = out.reshape(chunk_rows, q.shape[1], q.shape[2]).to(q.dtype)
++    return output
+ 
+ 
+ __all__ = [

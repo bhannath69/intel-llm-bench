@@ -1,0 +1,32 @@
+# excerpt: server.log, 31 of 483 lines (grep (Load weight end|KV Cache is allocated|Capture .*(end|finished)|The server is fired up|Uvicorn running|max_total_num_tokens))
+Multi-thread loading shards:   0% Completed | 0/33 [00:00<?, ?it/s]Multi-thread loading shards:   3% Completed | 1/33 [00:02<01:06,  2.07s/it]Multi-thread loading shards:   6% Completed | 2/33 [00:04<01:08,  2.20s/it]Multi-thread loading shards:   9% Completed | 3/33 [00:05<00:56,  1.87s/it]Multi-thread loading shards:  33% Completed | 11/33 [00:06<00:07,  3.09it/s]Multi-thread loading shards:  39% Completed | 13/33 [00:07<00:08,  2.39it/s]Multi-thread loading shards:  42% Completed | 14/33 [00:08<00:08,  2.13it/s]Multi-thread loading shards:  45% Completed | 15/33 [00:09<00:09,  1.94it/s]Multi-thread loading shards:  48% Completed | 16/33 [00:09<00:09,  1.75it/s]Multi-thread loading shards:  52% Completed | 17/33 [00:10<00:09,  1.60it/s]Multi-thread loading shards:  55% Completed | 18/33 [00:11<00:09,  1.51it/s]Multi-thread loading shards:  58% Completed | 19/33 [00:12<00:09,  1.42it/s]Multi-thread loading shards:  61% Completed | 20/33 [00:13<00:09,  1.36it/s]Multi-thread loading shards:  64% Completed | 21/33 [00:13<00:08,  1.33it/s]Multi-thread loading shards:  67% Completed | 22/33 [00:14<00:08,  1.31it/s]Multi-thread loading shards:  70% Completed | 23/33 [00:15<00:07,  1.27it/s]Multi-thread loading shards:  73% Completed | 24/33 [00:16<00:07,  1.27it/s]Multi-thread loading shards:  76% Completed | 25/33 [00:17<00:06,  1.28it/s]Multi-thread loading shards:  79% Completed | 26/33 [00:17<00:05,  1.28it/s]Multi-thread loading shards:  82% Completed | 27/33 [00:18<00:04,  1.28it/s]Multi-thread loading shards:  85% Completed | 28/33 [00:19<00:03,  1.28it/s]Multi-thread loading shards:  88% Completed | 29/33 [00:20<00:03,  1.30it/s]Multi-thread loading shards:  91% Completed | 30/33 [00:20<00:02,  1.28it/s]Multi-thread loading shards:  94% Completed | 31/33 [00:21<00:01,  1.40it/s]Multi-thread loading shards:  97% Completed | 32/33 [00:21<00:00,  1.61it/s][2026-12-08 04:04:10 TP2 PID190] Load weight end. elapsed=25.02 s, type=Qwen4ExpForConditionalGeneration, avail mem=4.99 GB, mem usage=26.88 GB.
+[2026-12-08 04:04:10 TP3 PID191] Load weight end. elapsed=25.07 s, type=Qwen4ExpForConditionalGeneration, avail mem=4.99 GB, mem usage=26.88 GB.
+[2026-12-08 04:04:10 TP0 PID188] Load weight end. elapsed=25.07 s, type=Qwen4ExpForConditionalGeneration, avail mem=4.99 GB, mem usage=26.88 GB.
+[2026-12-08 04:04:10 TP1 PID189] Load weight end. elapsed=25.06 s, type=Qwen4ExpForConditionalGeneration, avail mem=4.99 GB, mem usage=26.88 GB.
+Multi-thread loading shards:   0% Completed | 0/33 [00:00<?, ?it/s][2026-12-08 04:04:12 TP3 PID191] Load weight end. elapsed=0.60 s, type=Qwen4ExpForCausalLMMTP, avail mem=4.07 GB, mem usage=0.91 GB.
+Multi-thread loading shards:  94% Completed | 31/33 [00:00<00:00, 95.83it/s][2026-12-08 04:04:12 TP2 PID190] Load weight end. elapsed=0.65 s, type=Qwen4ExpForCausalLMMTP, avail mem=4.07 GB, mem usage=0.91 GB.
+[2026-12-08 04:04:12 TP0 PID188] Load weight end. elapsed=0.69 s, type=Qwen4ExpForCausalLMMTP, avail mem=4.07 GB, mem usage=0.91 GB.
+[2026-12-08 04:04:12 TP1 PID189] Load weight end. elapsed=0.70 s, type=Qwen4ExpForCausalLMMTP, avail mem=4.07 GB, mem usage=0.91 GB.
+[2026-12-08 04:04:16 TP1 PID189] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 36800, K size: 0.18 GB, V size: 0.18 GB
+[2026-12-08 04:04:16 TP1 PID189] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 36800, K size: 0.02 GB, V size: 0.02 GB
+[2026-12-08 04:04:16 TP0 PID188] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 36800, K size: 0.18 GB, V size: 0.18 GB
+[2026-12-08 04:04:16 TP0 PID188] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 36800, K size: 0.02 GB, V size: 0.02 GB
+[2026-12-08 04:04:16 TP3 PID191] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 36800, K size: 0.18 GB, V size: 0.18 GB
+[2026-12-08 04:04:16 TP2 PID190] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 36800, K size: 0.18 GB, V size: 0.18 GB
+[2026-12-08 04:04:16 TP3 PID191] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 36800, K size: 0.02 GB, V size: 0.02 GB
+[2026-12-08 04:04:16 TP2 PID190] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 36800, K size: 0.02 GB, V size: 0.02 GB
+[2026-12-08 04:04:16 TP3 PID191] Capture target verify XPU graph begin. backend=full, num_tokens_per_req=4, avail mem=3.75 GB
+[2026-12-08 04:04:16 TP1 PID189] Capture target verify XPU graph begin. backend=full, num_tokens_per_req=4, avail mem=3.75 GB
+[2026-12-08 04:04:16 TP2 PID190] Capture target verify XPU graph begin. backend=full, num_tokens_per_req=4, avail mem=3.75 GB
+[2026-12-08 04:04:16 TP0 PID188] Capture target verify XPU graph begin. backend=full, num_tokens_per_req=4, avail mem=3.75 GB
+[2026-12-08 04:04:32 TP3 PID191] Capture target verify XPU graph end. bs=[1, 2, 3, 4], elapsed=15.64 s, mem usage=-0.11 GB, avail mem=3.86 GB.
+[2026-12-08 04:04:32 TP1 PID189] Capture target verify XPU graph end. bs=[1, 2, 3, 4], elapsed=15.64 s, mem usage=-0.11 GB, avail mem=3.86 GB.
+[2026-12-08 04:04:32 TP2 PID190] Capture target verify XPU graph end. bs=[1, 2, 3, 4], elapsed=15.65 s, mem usage=-0.11 GB, avail mem=3.86 GB.
+[2026-12-08 04:04:32 TP0 PID188] Capture target verify XPU graph end. bs=[1, 2, 3, 4], elapsed=15.66 s, mem usage=-0.11 GB, avail mem=3.86 GB.
+[2026-12-08 04:04:32 TP0 PID188] Capture draft decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 3, 4], avail mem=3.86 GB
+[2026-12-08 04:04:35 TP0 PID188] Capture draft decode CUDA graph end. elapsed=3.56 s, mem usage=0.00 GB, avail mem=3.86 GB.
+[2026-12-08 04:04:35 TP0 PID188] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=4, bs=[1, 2, 3, 4], avail mem=3.86 GB
+[2026-12-08 04:04:36 TP0 PID188] Capture draft extend CUDA graph end. elapsed=0.56 s, mem usage=0.00 GB, avail mem=3.86 GB.
+[2026-12-08 04:04:36 TP0 PID188] max_total_num_tokens=36800, chunked_prefill_size=2048, max_prefill_tokens=16384, max_running_requests=4, context_len=65536, available_gpu_mem=3.86 GB
+[2026-12-08 04:04:36] INFO:     Uvicorn running on http://0.0.0.0:30000 (Press CTRL+C to quit)
+[2026-12-08 04:05:44] The server is fired up and ready to roll!

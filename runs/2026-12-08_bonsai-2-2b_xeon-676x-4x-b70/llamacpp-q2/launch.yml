@@ -1,0 +1,23 @@
+# Stock llama.cpp, Bonsai 2 2B Q2_0, no speculative decoding, one Arc Pro B70.
+# Equivalent of the docker run used for this run, with host-specific values replaced.
+#   docker compose -f launch.yml up -d
+services:
+  llamacpp:
+    image: llamacpp-sycl:9452452-oa2026.2.1-cr26.44   # see builds/llamacpp-sycl-94524527
+    restart: "no"
+    group_add: ["video", "render"]
+    ports: ["8200:8080"]
+    devices:                                # one card, by PCI address (see rigs/xeon-676x-4x-b70)
+      - /dev/dri/by-path/pci-0000:a6:00.0-card:/dev/dri/card1
+      - /dev/dri/by-path/pci-0000:a6:00.0-render:/dev/dri/renderD128
+    environment:
+      - ZES_ENABLE_SYSMAN=1
+    volumes:
+      - /models:/models:ro
+    # Model: prism-ml/Ternary-Bonsai-2-2B-gguf @ a6032a5089ac27e96be3a80c7b42d1ad0bd89887,
+    # file Ternary-Bonsai-2-2B-Q2_0.gguf, sha256 c2893fa6f951daee8b7263d5f49b455e57989ef56417a22125b03566dc560650 (matches the HF LFS object id).
+    # KV cache type is the default (f16). Prompt cache in RAM off (--cache-ram 0).
+    command: >-
+      llama-server -m /models/Ternary-Bonsai-2-2B-Q2_0.gguf
+      --host 0.0.0.0 --port 8080 -ngl 99 -fa on
+      -c 16384 -np 4 --cache-ram 0 --jinja

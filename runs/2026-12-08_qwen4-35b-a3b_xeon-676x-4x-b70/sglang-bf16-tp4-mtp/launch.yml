@@ -1,0 +1,37 @@
+# SGLang (PR #55182 + two XPU patches, custom build), Qwen4-35B-A3B BF16, tensor parallel x4 over all four
+# Arc Pro B70s, MTP (NEXTN) speculative decoding, XPU decode graph.
+# Equivalent of the compose service used for this run, with host-specific values replaced.
+#   docker compose -f launch.yml up -d
+services:
+  sglang:
+    image: sglang-xpu:pr55182-b69214f3-q4xpu2-neo26.44   # see builds/sglang-xpu-pr55182-b69214f3-q4xpu2
+    restart: "no"
+    shm_size: "32g"
+    group_add: ["video", "render"]
+    ports: ["8001:30000"]
+    devices:
+      - /dev/dri:/dev/dri                   # all four cards; ZE_AFFINITY_MASK selects 0,1,2,3
+    environment:
+      CCL_ZE_IPC_EXCHANGE: pidfd
+      HF_HOME: /models/hf
+      HF_HUB_OFFLINE: "1"
+      SGLANG_LOG_LEVEL: info
+      SYCL_UR_USE_LEVEL_ZERO_V2: "1"
+      TRITON_INTEL_DEVICE_ARCH: bmg
+      ZE_AFFINITY_MASK: 0,1,2,3
+      ZE_FLAT_DEVICE_HIERARCHY: COMPOSITE
+      ZES_ENABLE_SYSMAN: "1"
+    volumes:
+      - /dev/dri/by-path:/dev/dri/by-path:ro
+      - /models/hf:/models/hf
+    # Model: Qwen/Qwen4-35B-A3B @ 849378c8db0d4537b7c6731738147378729d8920, BF16 safetensors.
+    command: >-
+      --model-path Qwen/Qwen4-35B-A3B --revision 849378c8db0d4537b7c6731738147378729d8920
+      --served-model-name qwen4-35b-a3b --device xpu --dtype bfloat16 --tp-size 4
+      --context-length 65536 --mem-fraction-static 0.90 --page-size 64 --chunked-prefill-size 2048
+      --max-running-requests 4 --attention-backend triton --linear-attn-backend triton
+      --tool-call-parser qwen4 --reasoning-parser qwen4 --default-chat-template-kwargs '{}'
+      --host 0.0.0.0 --port 30000 --trust-remote-code
+      --disable-radix-cache --disable-overlap-schedule --cuda-graph-backend-decode full
+      --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1
+      --speculative-num-draft-tokens 4 --linear-attn-verify-backend triton

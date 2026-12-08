@@ -1,0 +1,47 @@
+# excerpt: server.log, 46 of 538 lines (lines 2-47)
+variant=prism
+llama_repo=https://github.com/PrismML-Eng/llama.cpp.git
+llama_ref=ba8becbe83fc7026ead9775f9f9696b576f64417
+llama_commit=ba8becbe83fc7026ead9775f9f9696b576f64417
+sycl_f16=ON
+ggml_native=ON
+userspace_set=R3-20261201
+neo=26.44.40734.8
+igc=2.43.9+23453
+gmmlib=22.10.2
+l0_loader=1.36.0
+oneapi_tag=2026.2.1-devel-ubuntu26.04
+oneapi_digest=sha256:902620439b1514a08cedbc7744c8ea6f3e73bd72c234e7f4d246b43aec4fd4a5
+build_date=2026-12-05T09:11:00Z
+resolved libdnnl=/opt/oneapi-rt/libdnnl.so.3.13
+GGML_SYCL_PTQ1_T2=all
+sycl-ls: [opencl:gpu][opencl:0] Intel(R) OpenCL Graphics (discrete), Intel(R) Arc(TM) Pro B70 Graphics OpenCL 3.0 NEO  [26.44.40734.8]
+sycl-ls: [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B70 Graphics 20.2.0 [1.18.40734+8]
+=================================
+0.00.025.559 I srv  llama_server: initializing ...
+0.00.025.570 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.025.689 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.031.475 I srv    load_model: loading model '/models/27b/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf'
+0.00.411.693 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.00.411.699 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.00.411.705 W model has unused tensor blk.64.attn_q.weight (size = 35389440 bytes) -- ignoring
+0.00.411.707 W model has unused tensor blk.64.attn_k.weight (size = 2949120 bytes) -- ignoring
+0.00.411.709 W model has unused tensor blk.64.attn_v.weight (size = 2949120 bytes) -- ignoring
+0.00.411.716 W model has unused tensor blk.64.attn_output.weight (size = 17694720 bytes) -- ignoring
+0.00.411.719 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.411.721 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.411.723 W model has unused tensor blk.64.ffn_gate.weight (size = 50135040 bytes) -- ignoring
+0.00.411.726 W model has unused tensor blk.64.ffn_down.weight (size = 50135040 bytes) -- ignoring
+0.00.411.728 W model has unused tensor blk.64.ffn_up.weight (size = 50135040 bytes) -- ignoring
+0.00.411.731 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 29491200 bytes) -- ignoring
+0.00.411.733 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.00.411.735 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.00.411.742 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.01.008.657 I cmn          init: llama threadpool init, n_threads = 32
+ggml_sycl: SWIGLU folded into the rotation (ffn_swiglu-0)
+ggml_sycl_try_add_norm_rot: norm + rotation 6 nodes apart fused
+0.02.845.278 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 4096, kv_unified = 'false'
+0.02.845.347 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.02.848.431 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.02.848.464 I srv  server_run_i: model loaded
+0.02.848.468 I srv  server_on_li: listening on http://0.0.0.0:8080

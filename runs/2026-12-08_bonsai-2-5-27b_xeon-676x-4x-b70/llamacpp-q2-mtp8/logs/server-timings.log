@@ -1,0 +1,61 @@
+# excerpt: server.log, 60 of 430 lines (grep print_timing: .*(prompt eval time|        eval time|draft acceptance))
+1.48.677.655 I slot print_timing: id  0 | task 0 | prompt eval time =    2010.24 ms /    74 tokens (   27.17 ms per token,    36.81 tokens per second)
+1.48.677.656 I slot print_timing: id  0 | task 0 |        eval time =   41419.13 ms /  1500 tokens (   27.63 ms per token,    36.19 tokens per second)
+1.48.677.663 I slot print_timing: id  0 | task 0 | draft acceptance = 0.71227 (  859 accepted /  1206 generated), mean len =  3.10
+2.19.309.653 I slot print_timing: id  0 | task 644 | prompt eval time =     488.16 ms /    35 tokens (   13.95 ms per token,    71.70 tokens per second)
+2.19.309.655 I slot print_timing: id  0 | task 644 |        eval time =   30130.94 ms /  1500 tokens (   20.10 ms per token,    49.75 tokens per second)
+2.19.309.660 I slot print_timing: id  0 | task 644 | draft acceptance = 0.75459 ( 1027 accepted /  1361 generated), mean len =  3.84
+2.53.513.679 I slot print_timing: id  0 | task 1119 | prompt eval time =     481.85 ms /    33 tokens (   14.60 ms per token,    68.49 tokens per second)
+2.53.513.681 I slot print_timing: id  0 | task 1119 |        eval time =   33711.06 ms /  1500 tokens (   22.49 ms per token,    44.47 tokens per second)
+2.53.513.686 I slot print_timing: id  0 | task 1119 | draft acceptance = 0.67377 (  917 accepted /  1361 generated), mean len =  3.11
+3.33.499.926 I slot print_timing: id  0 | task 1704 | prompt eval time =     499.76 ms /    55 tokens (    9.09 ms per token,   110.05 tokens per second)
+3.33.499.927 I slot print_timing: id  0 | task 1704 |        eval time =   39475.63 ms /  1500 tokens (   26.33 ms per token,    37.97 tokens per second)
+3.33.499.932 I slot print_timing: id  0 | task 1704 | draft acceptance = 0.66640 (  833 accepted /  1250 generated), mean len =  3.06
+4.12.572.543 I slot print_timing: id  0 | task 2373 | prompt eval time =     484.61 ms /    32 tokens (   15.14 ms per token,    66.03 tokens per second)
+4.12.572.545 I slot print_timing: id  0 | task 2373 |        eval time =   38577.19 ms /  1500 tokens (   25.74 ms per token,    38.86 tokens per second)
+4.12.572.550 I slot print_timing: id  0 | task 2373 | draft acceptance = 0.71450 (  951 accepted /  1331 generated), mean len =  3.66
+4.46.626.335 I slot print_timing: id  0 | task 2375 | prompt eval time =     491.04 ms /    35 tokens (   14.03 ms per token,    71.28 tokens per second)
+4.46.626.337 I slot print_timing: id  0 | task 2375 |        eval time =   33562.64 ms /  1500 tokens (   22.39 ms per token,    44.66 tokens per second)
+4.46.626.342 I slot print_timing: id  0 | task 2375 | draft acceptance = 0.73488 (  984 accepted /  1339 generated), mean len =  3.60
+5.23.803.595 I slot print_timing: id  0 | task 2376 | prompt eval time =     491.03 ms /    55 tokens (    8.93 ms per token,   112.01 tokens per second)
+5.23.803.597 I slot print_timing: id  0 | task 2376 |        eval time =   36686.11 ms /  1500 tokens (   24.47 ms per token,    40.86 tokens per second)
+5.23.803.602 I slot print_timing: id  0 | task 2376 | draft acceptance = 0.67649 (  826 accepted /  1221 generated), mean len =  3.08
+5.59.164.058 I slot print_timing: id  0 | task 2377 | prompt eval time =     482.54 ms /    33 tokens (   14.62 ms per token,    68.39 tokens per second)
+5.59.164.060 I slot print_timing: id  0 | task 2377 |        eval time =   34877.81 ms /  1500 tokens (   23.27 ms per token,    42.98 tokens per second)
+5.59.164.065 I slot print_timing: id  0 | task 2377 | draft acceptance = 0.67142 (  801 accepted /  1193 generated), mean len =  2.78
+6.33.970.422 I slot print_timing: id  0 | task 4819 | prompt eval time =     472.87 ms /    32 tokens (   14.78 ms per token,    67.67 tokens per second)
+6.33.970.424 I slot print_timing: id  0 | task 4819 |        eval time =   34321.10 ms /  1500 tokens (   22.90 ms per token,    43.68 tokens per second)
+6.33.970.429 I slot print_timing: id  0 | task 4819 | draft acceptance = 0.70583 (  847 accepted /  1200 generated), mean len =  3.03
+7.08.772.487 I slot print_timing: id  0 | task 4821 | prompt eval time =     477.10 ms /    33 tokens (   14.46 ms per token,    69.17 tokens per second)
+7.08.772.489 I slot print_timing: id  0 | task 4821 |        eval time =   34324.86 ms /  1500 tokens (   22.90 ms per token,    43.67 tokens per second)
+7.08.772.494 I slot print_timing: id  0 | task 4821 | draft acceptance = 0.67986 (  945 accepted /  1390 generated), mean len =  3.19
+7.41.430.532 I slot print_timing: id  0 | task 4822 | prompt eval time =     494.29 ms /    35 tokens (   14.12 ms per token,    70.81 tokens per second)
+7.41.430.534 I slot print_timing: id  0 | task 4822 |        eval time =   32163.63 ms /  1500 tokens (   21.46 ms per token,    46.61 tokens per second)
+7.41.430.539 I slot print_timing: id  0 | task 4822 | draft acceptance = 0.73772 ( 1021 accepted /  1384 generated), mean len =  3.69
+8.19.404.116 I slot print_timing: id  0 | task 4823 | prompt eval time =     503.65 ms /    55 tokens (    9.16 ms per token,   109.20 tokens per second)
+8.19.404.118 I slot print_timing: id  0 | task 4823 |        eval time =   37469.83 ms /  1500 tokens (   25.00 ms per token,    40.01 tokens per second)
+8.19.404.122 I slot print_timing: id  0 | task 4823 | draft acceptance = 0.73394 (  891 accepted /  1214 generated), mean len =  3.43
+8.57.275.643 I slot print_timing: id  0 | task 7123 | prompt eval time =     472.26 ms /    32 tokens (   14.76 ms per token,    67.76 tokens per second)
+8.57.275.645 I slot print_timing: id  0 | task 7123 |        eval time =   37386.90 ms /  1500 tokens (   24.94 ms per token,    40.09 tokens per second)
+8.57.275.649 I slot print_timing: id  0 | task 7123 | draft acceptance = 0.75954 (  916 accepted /  1206 generated), mean len =  3.46
+9.28.992.715 I slot print_timing: id  0 | task 7125 | prompt eval time =     480.62 ms /    35 tokens (   13.73 ms per token,    72.82 tokens per second)
+9.28.992.717 I slot print_timing: id  0 | task 7125 |        eval time =   31236.35 ms /  1500 tokens (   20.84 ms per token,    47.99 tokens per second)
+9.28.992.722 I slot print_timing: id  0 | task 7125 | draft acceptance = 0.76772 ( 1018 accepted /  1326 generated), mean len =  3.77
+10.05.776.336 I slot print_timing: id  0 | task 7126 | prompt eval time =     481.22 ms /    33 tokens (   14.58 ms per token,    68.58 tokens per second)
+10.05.776.337 I slot print_timing: id  0 | task 7126 |        eval time =   36302.29 ms /  1500 tokens (   24.22 ms per token,    41.29 tokens per second)
+10.05.776.342 I slot print_timing: id  0 | task 7126 | draft acceptance = 0.71116 ( 1039 accepted /  1461 generated), mean len =  3.76
+10.44.631.976 I slot print_timing: id  0 | task 7127 | prompt eval time =     504.30 ms /    55 tokens (    9.17 ms per token,   109.06 tokens per second)
+10.44.631.978 I slot print_timing: id  0 | task 7127 |        eval time =   38351.24 ms /  1500 tokens (   25.58 ms per token,    39.09 tokens per second)
+10.44.631.982 I slot print_timing: id  0 | task 7127 | draft acceptance = 0.72095 (  881 accepted /  1222 generated), mean len =  3.35
+11.21.829.347 I slot print_timing: id  0 | task 9277 | prompt eval time =     496.35 ms /    32 tokens (   15.51 ms per token,    64.47 tokens per second)
+11.21.829.348 I slot print_timing: id  0 | task 9277 |        eval time =   36688.18 ms /  1500 tokens (   24.48 ms per token,    40.86 tokens per second)
+11.21.829.353 I slot print_timing: id  0 | task 9277 | draft acceptance = 0.69348 (  957 accepted /  1380 generated), mean len =  3.45
+11.55.154.013 I slot print_timing: id  0 | task 9279 | prompt eval time =     481.97 ms /    35 tokens (   13.77 ms per token,    72.62 tokens per second)
+11.55.154.015 I slot print_timing: id  0 | task 9279 |        eval time =   32842.58 ms /  1500 tokens (   21.91 ms per token,    45.64 tokens per second)
+11.55.154.019 I slot print_timing: id  0 | task 9279 | draft acceptance = 0.74447 ( 1043 accepted /  1401 generated), mean len =  3.91
+12.30.319.667 I slot print_timing: id  0 | task 9280 | prompt eval time =     478.61 ms /    33 tokens (   14.50 ms per token,    68.95 tokens per second)
+12.30.319.669 I slot print_timing: id  0 | task 9280 |        eval time =   34686.93 ms /  1500 tokens (   23.14 ms per token,    43.22 tokens per second)
+12.30.319.674 I slot print_timing: id  0 | task 9280 | draft acceptance = 0.67812 (  908 accepted /  1339 generated), mean len =  3.04
+13.07.086.188 I slot print_timing: id  0 | task 9281 | prompt eval time =     506.19 ms /    55 tokens (    9.20 ms per token,   108.65 tokens per second)
+13.07.086.190 I slot print_timing: id  0 | task 9281 |        eval time =   36260.19 ms /  1500 tokens (   24.19 ms per token,    41.34 tokens per second)
+13.07.086.195 I slot print_timing: id  0 | task 9281 | draft acceptance = 0.71013 (  806 accepted /  1135 generated), mean len =  2.98

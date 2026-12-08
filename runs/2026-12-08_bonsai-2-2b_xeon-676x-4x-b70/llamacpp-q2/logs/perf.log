@@ -1,0 +1,4 @@
+c=1 trial=0 prompt_tok=420 TTFT=70ms TPOT=3.5ms per-stream=285.98 tok/s aggregate=266.0 tok/s
+c=1 trial=1 prompt_tok=420 TTFT=48ms TPOT=3.5ms per-stream=286.22 tok/s aggregate=272.5 tok/s
+c=4 trial=0 prompt_tok=420 TTFT=180ms TPOT=6.2ms per-stream=161.50 tok/s aggregate=580.5 tok/s
+c=4 trial=1 prompt_tok=420 TTFT=185ms TPOT=6.1ms per-stream=163.91 tok/s aggregate=586.4 tok/s

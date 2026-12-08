@@ -1,0 +1,24 @@
+# Stock llama.cpp, Bonsai 2.5 27B Q2_0 + MTP draft head (8 drafts max, p-min 0.6), one Arc Pro B70.
+# Equivalent of the docker run used for this run, with host-specific values replaced.
+#   docker compose -f launch.yml up -d
+services:
+  llamacpp:
+    image: llamacpp-sycl:9452452-oa2026.2.1-cr26.44   # see builds/llamacpp-sycl-94524527
+    restart: "no"
+    group_add: ["video", "render"]
+    ports: ["8200:8080"]
+    devices:                                # one card, by PCI address (see rigs/xeon-676x-4x-b70)
+      - /dev/dri/by-path/pci-0000:a6:00.0-card:/dev/dri/card1
+      - /dev/dri/by-path/pci-0000:a6:00.0-render:/dev/dri/renderD128
+    environment:
+      - ZES_ENABLE_SYSMAN=1
+    volumes:
+      - /models:/models:ro
+    # Model: prism-ml/Ternary-Bonsai-2.5-27B-GGUF @ 28a7093cc25bc151cc2b284c5570f12ce343fdcf,
+    # file Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf, sha256 b0f83de8481c3200c529aef5fb495dbfedf2a4a3f017f7a3ea0a69c67be1d306 (matches the HF LFS object id).
+    # KV cache type is the default (f16). Prompt cache in RAM off (--cache-ram 0).
+    command: >-
+      llama-server -m /models/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf
+      --host 0.0.0.0 --port 8080 -ngl 99 -fa on
+      -c 16384 -np 1 --cache-ram 0 --jinja
+      --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 8 --spec-draft-p-min 0.6

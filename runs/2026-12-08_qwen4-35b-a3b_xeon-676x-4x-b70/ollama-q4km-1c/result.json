@@ -1,0 +1,32 @@
+{
+  "intelinside": null,
+  "draft": {
+    "rigId": "18",
+    "componentId": "intel-arc-pro-b70",
+    "batchSize": 1,
+    "concurrency": 1,
+    "decodeMethod": "streamed",
+    "promptCache": false,
+    "runDate": "2026-12-08",
+    "modelId": "qwen4-35b-a3b",
+    "quant": "q4_k_m",
+    "runtimeId": "ollama",
+    "customRuntimeId": null,
+    "runtimeVersion": "0.40.21",
+    "componentQuantity": 1,
+    "decodeTps": 74.1,
+    "decodeTpsMin": 54.9,
+    "decodeTpsMax": 75.8,
+    "repeats": 4,
+    "ttftMs": 202,
+    "contextLength": 262144,
+    "thinking": true,
+    "speculative": "none",
+    "modelRepo": "ollama.com/library/qwen4:35b-a3b-q4_K_M",
+    "modelFile": "qwen4:35b-a3b-q4_K_M",
+    "modelSha256": "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
+    "runtimeFlags": "Ollama 0.40.21 SYCL build (bundled llama.cpp b12973); OLLAMA_FLASH_ATTENTION=1, OLLAMA_CONTEXT_LENGTH=262144, NUM_PARALLEL=1; MTP head present but off (draft_num_predict -1); f16 KV; thinking on (default); 1 request at a time",
+    "notes": "Ollama library qwen4:35b-a3b-q4_K_M (GGUF blob sha256 daea797e..., includes the MTP head). One Arc Pro B70 (PCI 0000:0d:00.0, PCIe Gen5 x16); all 42 layers and the 256K KV cache on the card, the per-layer token-embedding table memory-mapped in system RAM (13,428 MiB, server log). MTP switched off with a one-line Modelfile (PARAMETER draft_num_predict -1); the server log confirms no speculative decoding. Decode measured at the client on streamed chat tasks (realdecode.py: four fixed code and prose prompts, one per request, temperature 0.6, top_p 0.95, up to 1500 output tokens; decode = completion_tokens incl. reasoning / (last token - first token)). Median of 4 requests = 74.1 (per request 54.9, 75.8, 74.2, 74.0). The first request, 54.9 tok/s, was the first after server start and included loading the model (TTFT 132.5 s); the server-side eval timings in logs/server-timings.log agree with the client (54.84 on the first request, 75.64 / 74.13 / 73.95 on requests 2-4). TTFT 202 ms = median of requests 2-4. Decode slows as context fills (dense attention); these prompts are under 100 tokens. Smoke scope: no power or thermal logging.",
+    "repoUrl": "https://github.com/bhannath69/intel-llm-bench/tree/<EVIDENCE_SHA>/runs/2026-12-08_qwen4-35b-a3b_xeon-676x-4x-b70/ollama-q4km-1c"
+  }
+}

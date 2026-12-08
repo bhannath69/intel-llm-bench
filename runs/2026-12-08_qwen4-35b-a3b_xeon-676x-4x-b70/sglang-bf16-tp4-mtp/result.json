@@ -1,0 +1,33 @@
+{
+  "intelinside": null,
+  "draft": {
+    "rigId": "18",
+    "componentId": "intel-arc-pro-b70",
+    "batchSize": 1,
+    "concurrency": 1,
+    "decodeMethod": "streamed",
+    "promptCache": false,
+    "runDate": "2026-12-08",
+    "modelId": "qwen4-35b-a3b",
+    "quant": "bf16",
+    "runtimeId": "sglang",
+    "customRuntimeId": "<SGLANG_CUSTOM_RUNTIME_ID>",
+    "runtimeVersion": "1.0.1.dev554+gb69214f35 (PR #55182) + 2 XPU patches",
+    "componentQuantity": 4,
+    "decodeTps": 67.4,
+    "decodeTpsMin": 63.6,
+    "decodeTpsMax": 70.8,
+    "repeats": 4,
+    "ttftMs": 378,
+    "contextLength": 65536,
+    "thinking": true,
+    "speculative": "lossless",
+    "modelRepo": "Qwen/Qwen4-35B-A3B",
+    "revision": "849378c8db0d4537b7c6731738147378729d8920",
+    "modelFile": null,
+    "modelSha256": null,
+    "runtimeFlags": "SGLang XPU, tensor parallel x4; MTP NEXTN (3 steps, topk 1, 4 draft tokens); XPU decode graph; BF16 weights and KV; radix cache and overlap schedule off; chunked prefill 2048; thinking on (default); 1 request at a time",
+    "notes": "Qwen/Qwen4-35B-A3B @ 849378c8, BF16 safetensors (~106 GB with the n-gram embedding table), split over four Arc Pro B70s by tensor parallelism (each card on its own PCIe Gen5 x16 link). Custom runtime: SGLang PR #55182 (Qwen4 support, not merged) at b69214f3, plus two patches published in the build folder (a graph-capture-safe sparse-attention top-k, and Triton gate toggles that are off by default), Intel compute-runtime 26.44. Decode measured at the client on streamed chat tasks (realdecode.py: four fixed code and prose prompts, one per request, temperature 0.6, top_p 0.95, up to 1500 output tokens; decode = completion_tokens incl. reasoning / (last token - first token)). Median of 4 requests = 67.4; range 63.6-70.8 tok/s (per request 70.8, 63.6, 66.2, 68.5). MTP speculative decoding is on, so speed depends on content; server-logged accept length 1.99-3.0 (mean 2.36, n=124 log windows incl. c=4). TTFT 378 ms = median of requests 2-4. GPU firmware: three cards 31.1058, one card 31.1062 (all four used here; see the rig page). Smoke scope: no power or thermal logging.",
+    "repoUrl": "https://github.com/bhannath69/intel-llm-bench/tree/<EVIDENCE_SHA>/runs/2026-12-08_qwen4-35b-a3b_xeon-676x-4x-b70/sglang-bf16-tp4-mtp"
+  }
+}

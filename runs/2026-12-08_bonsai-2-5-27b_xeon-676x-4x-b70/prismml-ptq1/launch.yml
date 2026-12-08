@@ -1,0 +1,24 @@
+# PrismML llama.cpp fork, Bonsai 2.5 27B PTQ1_0, no speculative decoding, one Arc Pro B70.
+# Equivalent of the docker run used for this run, with host-specific values replaced.
+#   docker compose -f launch.yml up -d
+services:
+  llamacpp:
+    image: llama-prism-sycl:ba8becb-oa2026.2.1-cr26.44   # see builds/llamacpp-prismml-sycl-ba8becbe
+    restart: "no"
+    group_add: ["video", "render"]
+    ports: ["8200:8080"]
+    devices:                                # one card, by PCI address (see rigs/xeon-676x-4x-b70)
+      - /dev/dri/by-path/pci-0000:a6:00.0-card:/dev/dri/card1
+      - /dev/dri/by-path/pci-0000:a6:00.0-render:/dev/dri/renderD128
+    environment:
+      - ZES_ENABLE_SYSMAN=1
+      - GGML_SYCL_PTQ1_T2=all       # PrismML fork: PTQ1_0 kernel variant (see the build README)
+    volumes:
+      - /models:/models:ro
+    # Model: prism-ml/Ternary-Bonsai-2.5-27B-GGUF @ 28a7093cc25bc151cc2b284c5570f12ce343fdcf,
+    # file Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf, sha256 e0fc5f3d47b9c926d52677d303b19df356a2376614b3e1cb9973865fc04ca431 (matches the HF LFS object id).
+    # KV cache type is the default (f16). Prompt cache in RAM off (--cache-ram 0).
+    command: >-
+      llama-server -m /models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf
+      --host 0.0.0.0 --port 8080 -ngl 99 -fa on
+      -c 16384 -np 4 --cache-ram 0 --jinja

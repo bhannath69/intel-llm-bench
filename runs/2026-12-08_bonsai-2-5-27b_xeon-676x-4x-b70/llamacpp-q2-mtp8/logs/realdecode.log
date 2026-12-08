@@ -1,0 +1,8 @@
+c=1 trial=0 TTFT=2016ms per-stream=36.2 tok/s aggregate=34.5 tok/s tokens=[1500]
+c=1 trial=1 TTFT=493ms per-stream=49.8 tok/s aggregate=49.0 tok/s tokens=[1500]
+c=1 trial=2 TTFT=486ms per-stream=44.5 tok/s aggregate=43.9 tok/s tokens=[1500]
+c=1 trial=3 TTFT=504ms per-stream=38.0 tok/s aggregate=37.5 tok/s tokens=[1500]
+c=4 trial=0 TTFT=56108ms per-stream=41.9 tok/s aggregate=41.2 tok/s tokens=[1500, 1500, 1500, 1500]
+c=4 trial=1 TTFT=52153ms per-stream=43.5 tok/s aggregate=42.8 tok/s tokens=[1500, 1500, 1500, 1500]
+c=4 trial=2 TTFT=53937ms per-stream=42.1 tok/s aggregate=41.3 tok/s tokens=[1500, 1500, 1500, 1500]
+c=4 trial=3 TTFT=53836ms per-stream=42.8 tok/s aggregate=42.1 tok/s tokens=[1500, 1500, 1500, 1500]

@@ -1,0 +1,30 @@
+# excerpt: server.log, 29 of 430 lines (lines 2-30)
+variant=base
+llama_repo=https://github.com/ggml-org/llama.cpp.git
+llama_ref=94524527648367390024e2b48d29cd7b1dd417db
+llama_commit=94524527648367390024e2b48d29cd7b1dd417db
+sycl_f16=ON
+ggml_native=ON
+userspace_set=R3-20261201
+neo=26.44.40734.8
+igc=2.43.9+23453
+gmmlib=22.10.2
+l0_loader=1.36.0
+oneapi_tag=2026.2.1-devel-ubuntu26.04
+oneapi_digest=sha256:902620439b1514a08cedbc7744c8ea6f3e73bd72c234e7f4d246b43aec4fd4a5
+build_date=2026-12-01T15:57:33Z
+resolved libdnnl=/opt/oneapi-rt/libdnnl.so.3.13
+sycl-ls: [opencl:gpu][opencl:0] Intel(R) OpenCL Graphics (discrete), Intel(R) Arc(TM) Pro B70 Graphics OpenCL 3.0 NEO  [26.44.40734.8]
+sycl-ls: [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B70 Graphics 20.2.0 [1.18.40734+8]
+=================================
+0.00.029.123 I srv  llama_server: initializing ...
+0.00.029.135 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.029.267 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.033.121 I srv    load_model: loading model '/models/27b/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf'
+0.01.332.778 I cmn          init: llama threadpool init, n_threads = 32
+1.03.401.669 I common_speculative_init_result: creating MTP draft context against the target model '/models/27b/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf'
+1.03.409.658 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+1.04.290.510 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+1.04.292.938 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+1.04.292.973 I srv  server_run_i: model loaded
+1.04.293.062 I srv  server_on_li: listening on http://0.0.0.0:8080
